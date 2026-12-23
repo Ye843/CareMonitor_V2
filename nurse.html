@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CareMonitor | Nurse Station</title><link rel="stylesheet" href="nurse.css"></head>
+<body>
+<header class="bar"><div class="brand"><span class="logo">✚</span><div><strong>CareMonitor</strong><small>Nurse station · Room 01</small></div></div><button id="signOut" class="outline">Sign out</button></header>
+<main>
+<div id="authStatus" class="notice" role="status">Checking account…</div>
+<div id="workspaceNurse" hidden>
+<div class="heading"><div><h1>Nurse station</h1><p>Room 01 · Two-bed patient monitoring</p></div><span class="pill">Nurse access</span></div>
+<nav aria-label="Nurse station"><a href="#beds" aria-current="page">Beds</a><a href="#calls">Nurse calls <span id="pendingCount" class="pending-count" hidden></span></a><a href="#admissions">Admissions</a><a href="#controls">Room control</a><a href="#history">History</a></nav>
+<div id="syncStatus" class="notice" role="status">Loading ward information…</div>
+<div id="actionStatus" class="notice" role="status" hidden></div>
+<section id="beds"><h2>Bed monitoring</h2><div id="bedCards" class="two"></div></section>
+<section id="calls" hidden><h2>Pending nurse calls</h2><div id="callList" class="panel">Loading…</div></section>
+<section id="admissions" hidden><h2>Admissions &amp; discharge</h2><div class="two">
+<form id="admitForm" class="panel"><h3>Admit registered patient</h3><label for="patient">Patient</label><select id="patient" required><option value="">Choose patient</option></select><label for="bed">Available bed</label><select id="bed" required><option value="">Choose bed</option></select><label for="doctor">Doctor</label><input id="doctor" required maxlength="150"><label for="reason">Admission reason</label><textarea id="reason" required maxlength="500" rows="2"></textarea><button id="admitButton" type="submit" disabled>Admit patient</button></form>
+<form id="dischargeForm" class="panel"><h3>Record authorized discharge</h3><p class="muted">Use only after the responsible clinician has authorized discharge.</p><label for="discharge">Active admission</label><select id="discharge" required><option value="">Choose patient</option></select><button id="dischargeButton" type="submit" class="danger" disabled>Record discharge</button><p class="muted">Pending calls must be addressed first.</p></form>
+</div></section>
+<section id="controls" hidden><h2>Room control</h2><div class="panel"><h3>Shared room · Bed 01 controller</h3><p class="muted">Requested switch state only; physical device operation is not verified.</p><div id="roomDevices" class="two">Loading…</div></div></section>
+<section id="history" hidden>
+<div class="history-heading"><div><h2>Patient &amp; ward history</h2><p class="muted">Latest 20 records per category · Myanmar time</p></div></div>
+<div class="history-tabs" role="group" aria-label="History category">
+<button type="button" id="histAdmissions" aria-pressed="true"><span>Admissions</span><span id="histAdmissionsCount" class="history-count">—</span></button>
+<button type="button" id="histCalls" aria-pressed="false"><span>Nurse calls</span><span id="histCallsCount" class="history-count">—</span></button>
+<button type="button" id="histAlerts" aria-pressed="false"><span>Alerts</span><span id="histAlertsCount" class="history-count">—</span></button>
+</div>
+<div class="history-panel">
+<div class="history-panel-top"><div><h3 id="historyTitle">Admission records</h3><p id="historySubtitle" class="muted">Admission and discharge records</p></div><div id="historyStats" class="history-stats"></div></div>
+<div class="history-tools">
+<div class="search-field"><label for="historySearch">Search records</label><input id="historySearch" type="search" placeholder="Search patient, status, or message"></div>
+<div class="filter-field"><label for="historyBed">Bed</label><select id="historyBed"><option value="">All beds</option><option value="bed01">Bed 01</option><option value="bed02">Bed 02</option></select></div>
+</div>
+<div id="historyWarning" class="history-warning" role="status" hidden></div>
+<div id="historyList" class="table-wrap history-table"></div>
+<div id="callHistory" class="table-wrap history-table" hidden></div>
+<div id="alertList" class="table-wrap history-table" hidden></div>
+<div class="history-footer"><span id="historyRange" aria-live="polite">Loading records…</span><div class="history-pagination"><button type="button" class="secondary" id="historyPrev" disabled>Previous</button><span id="historyPage">—</span><button type="button" class="secondary" id="historyNext" disabled>Next</button></div></div>
+</div>
+</section>
+<footer>CareMonitor V2 · Project prototype · Not a substitute for clinical monitoring or emergency procedures</footer>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script src="access.js"></script><script src="nurse.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('nav[aria-label="Nurse station"]');
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const routes = new Map(links.map(link => [link.getAttribute("href").slice(1), link]));
+  function showPage(scroll = true) {
+    const requested = location.hash.slice(1);
+    const page = routes.has(requested) ? requested : "beds";
+    for (const [id, link] of routes) {
+      const current = id === page;
+      document.getElementById(id).hidden = !current;
+      if (current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (scroll) window.scrollTo(0, 0);
+  }
+  nav.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const hash = link.getAttribute("href");
+    if (!routes.has(hash.slice(1))) return;
+    event.preventDefault();
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    showPage();
+  });
+  window.addEventListener("popstate", () => showPage());
+  window.addEventListener("hashchange", () => showPage());
+  showPage(false);
+})();
+</script>
+</body></html>

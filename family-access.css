@@ -1,0 +1,35 @@
+#family-access.fa-page{background:transparent;box-shadow:none;padding:0;border:0;overflow:visible;color:#173d43}
+#family-access .fa-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;flex-wrap:wrap}
+#family-access .fa-heading h2{font-size:26px;text-align:left;color:#134e4a;margin:0 0 6px;line-height:1.2}
+#family-access p{margin:0;color:#526774;line-height:1.55}
+#family-access button{font-size:14px;width:auto;border-radius:10px;padding:11px 15px;margin:0;min-height:42px;line-height:1.4}
+#family-access button:disabled{opacity:.48;cursor:not-allowed}
+#family-access button:focus-visible{outline:3px solid #5eead4;outline-offset:3px}
+#family-access .fa-refresh{background:white;color:#0f766e;border:1px solid #bfd7d3}
+#family-access .fa-refresh:hover:not(:disabled){background:#e8f5f2}
+#family-access .fa-notice{padding:14px 17px;background:#fff8ed;border:1px solid #eadbc1;border-radius:12px;color:#80501d;margin:0 0 16px}
+#family-access .fa-notice p{font-size:13px;color:#795a38;margin-top:4px}
+#family-access .fa-status{background:#eaf4f1;border:1px solid #d5e8e3;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px;color:#21615c}
+#family-access .fa-status[data-tone="error"]{background:#fff0ef;border-color:#f0c8c3;color:#a02e29}
+#family-access .fa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#family-access .fa-card{background:#fff;border:1px solid #dce6e5;border-radius:18px;border-top:4px solid #0d9488;box-shadow:0 7px 24px #134e4a0a;min-width:0;overflow:hidden}
+#family-access .fa-card-head{padding:20px 20px 16px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid #e8efee}
+#family-access .fa-card-head h3{font-size:19px;color:#134e4a;margin:0 0 4px;text-align:left}
+#family-access .fa-card-head p{font-size:13px;overflow-wrap:anywhere}
+#family-access .fa-bed{background:#e0f2ef;color:#0f766e;border-radius:8px;padding:7px 11px;font-weight:700;font-size:12px;white-space:nowrap}
+#family-access .fa-card-body{padding:18px 20px;display:grid;gap:12px}
+#family-access .fa-block{padding:13px 15px;border:1px solid #e4eceb;border-radius:11px;background:#f7f9fa}
+#family-access .fa-block.fa-target{background:#eef8f5;border-color:#d8ebe5}
+#family-access .fa-label{font-size:12px;font-weight:600;color:#526774;display:block;margin:0 0 6px}
+#family-access .fa-value{font-size:16px;font-weight:650;color:#173d43;overflow-wrap:anywhere;display:block}
+#family-access .fa-detail{font-size:12px;display:block;color:#526774;margin-top:4px;overflow-wrap:anywhere}
+#family-access .fa-state{font-size:13px;font-weight:600;color:#526774}
+#family-access .fa-state[data-state="linked"]{color:#147344}
+#family-access .fa-state[data-state="review"]{color:#a05c16}
+#family-access .fa-actions{display:flex;gap:9px;flex-wrap:wrap;padding:0 20px 20px}
+#family-access .fa-assign{background:#0f766e;flex:1}
+#family-access .fa-assign:hover:not(:disabled){background:#115e59}
+#family-access .fa-remove{background:#fff;color:#a02e29;border:1px solid #efd0ca}
+#family-access .fa-remove:hover:not(:disabled){background:#fff1ef}
+@media(max-width:1050px){#family-access .fa-grid{grid-template-columns:1fr}}
+@media(max-width:520px){#family-access .fa-card-head,#family-access .fa-card-body{padding:14px}#family-access .fa-actions{padding:0 14px 14px}#family-access .fa-actions button{width:100%}}

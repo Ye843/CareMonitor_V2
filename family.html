@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareMonitor | Family View</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",sans-serif;background:#f1f6f5;color:#214047}button{font:inherit;cursor:pointer}
+header{background:#123f43;color:#fff;padding:20px max(22px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:13px}.mark{display:grid;place-items:center;width:44px;height:44px;background:#1b7771;border-radius:12px;font-size:30px;line-height:1}
+.brand strong{font-size:23px;letter-spacing:-.5px}.brand small{display:block;color:#b5d8d4;font-size:12px}
+.signout{color:#fff;background:transparent;border:1px solid #88b2ae;border-radius:9px;padding:9px 15px;font-weight:600;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:30px 22px 44px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:30px;letter-spacing:-.8px;line-height:1.2;margin:0 0 7px;color:#123f43}.heading p{color:#526b71;margin:0}
+.readonly{border-radius:25px;padding:7px 13px;background:#e1efec;color:#11655f;font-weight:650;font-size:12px}.state{border:1px solid #dbe9e6;background:white;border-radius:14px;padding:20px;margin-bottom:18px;color:#526b71}.state:empty{display:none}.state.error{color:#a32828;background:#fff1f1}
+.patient{background:white;border:1px solid #dbe9e6;border-radius:18px;overflow:hidden;margin-bottom:22px;box-shadow:0 6px 18px #124b4210}.patient-head{display:flex;align-items:center;gap:16px;padding:25px;background:#e8f4f1;flex-wrap:wrap}.avatar{display:grid;place-items:center;background:#cde7e0;color:#17665f;border-radius:15px;width:58px;height:58px;flex:none;font-size:22px;font-weight:750}.identity{flex:1;min-width:150px}.identity h2{margin:0;font-size:22px;overflow-wrap:anywhere;color:#123f43}.identity p{margin:4px 0 0;color:#526b71;font-size:13px}.bed{background:white;color:#11655f;border:1px solid #cde7e0;border-radius:9px;padding:9px 15px;font-weight:700}
+.patient-body{padding:23px}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.section-heading h3{margin:0;font-size:18px}.section-heading span{color:#526b71;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.metric{padding:17px;border-radius:12px;border:1px solid #e0e7e6;background:#f8faf9;min-width:0}.metric.heart{color:#9f3156;background:#fff3f6;border-color:#f6d9e4}.metric.oxygen{color:#176b99;background:#eff8fe;border-color:#d7e8f8}.metric.temp{color:#945416;background:#fff6e9;border-color:#f6e3c4}.metric-name{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:650}.metric-value{font-size:30px;letter-spacing:-.8px;font-weight:750;margin-top:13px;line-height:1.2;overflow-wrap:anywhere}.metric-unit{font-size:11px;color:#526b71;margin-top:5px}
+.note{font-size:12px;color:#526b71;margin:17px 0 0}.footer{text-align:center;font-size:12px;color:#64787c;margin-top:32px}
+@media(max-width:620px){header{padding:14px 17px}.brand strong{font-size:19px}.mark{width:36px;height:36px;font-size:23px}.signout{padding:7px 10px}main{padding:23px 15px}h1{font-size:25px}.patient-head,.patient-body{padding:16px}.metrics{grid-template-columns:1fr}.metric-value{font-size:27px}.metric{display:grid;grid-template-columns:1fr auto;gap:2px}.metric-value{margin:0}.metric-unit{grid-column:2;text-align:right;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">✚</span><div><strong>CareMonitor</strong><small>Family portal</small></div></div><button type="button" class="signout" id="familySignOut">Sign out</button></header>
+<main>
+<div class="heading"><div><h1>Patient overview</h1><p>Information for your assigned patient</p></div><span class="readonly">Read-only access</span></div>
+<div id="familyState" class="state" role="status">Checking your account…</div>
+<div id="familyPatients"></div>
+<p class="footer">CareMonitor V2 · Project prototype · Not a clinical monitoring substitute</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="access.js"></script>
+<script src="family.js"></script>
+</body>
+</html>

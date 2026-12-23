@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMonitor V2 | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="family-access.css">
+    <link rel="stylesheet" href="room-controls.css">
+</head>
+
+<body class="dashboard-page">
+    <section id="careGate" class="care-gate">
+      <div><strong>✚ CareMonitor</strong><h2 id="careGateStatus">Checking your account…</h2><button id="careGateSignOut" type="button">Back to sign in</button></div>
+    </section>
+
+    <aside class="sidebar" hidden>
+
+        <h2>✚ CareMonitor</h2>
+        <p class="version">SMART HEALTHCARE V2</p>
+
+        <nav>
+            <a href="#overview">Dashboard</a>
+            <a href="#patients">Patients</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#family-access">Family Access</a>
+            <a href="#history">Patient History</a>
+            <a href="#vital-signs">Vital Signs</a>
+            <a href="#nurse-history">Nurse Call History</a>
+            <a href="#alerts">Emergency Alerts</a>
+            <a href="#alert-history">Alert History</a>
+            <a href="#rfid">RFID Records</a>
+            <a href="#controls">Room Controls</a>
+        </nav>
+
+        <button id="logoutBtn">Sign Out</button>
+
+    </aside>
+
+    <main class="main-content" id="workspace" hidden>
+
+        <header class="topbar">
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Smart Patient Monitoring System</p>
+            </div>
+
+            <span id="connectionStatus">
+                Checking connection...
+            </span>
+        </header>
+
+        <section id="overview">
+<div class="beds-overview dashboard-beds"><div class="ward-heading"><div><span class="ward-eyebrow">WARD OVERVIEW</span><h2>Room 01 · Bed Monitoring</h2><p>Patient information and bedside monitoring</p></div><span class="ward-count"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-6H3m4 0V8h5a3 3 0 0 1 3 3v1m6 0V9h-6"/></svg> 2 beds</span></div><div class="beds-grid"><article class="bed-monitor-card"><div class="bed-top"><div class="bed-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-6H3m4 0V8h5a3 3 0 0 1 3 3v1m6 0V9h-6"/></svg><h3>Bed 01</h3></div><p id="bed01Status">Loading...</p></div><div class="bed-patient"><span class="bed-label">PATIENT</span><h4 id="bed01Patient">--</h4><p id="bed01Doctor">Doctor: --</p></div><p class="bed-occupancy" id="bed01Occupancy">Bed Status: Unknown</p><div class="bed-metrics"><div class="bed-metric heart"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><p id="bed01HeartRate">Heart Rate: --</p></div><div class="bed-metric oxygen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></svg><p id="bed01SpO2">SpO2: --</p></div><div class="bed-metric temp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v8"/></svg><p id="bed01SurfaceTemp">Surface Temperature: --</p></div></div><div class="bed-call"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><p id="bed01NurseCall">Nurse Call: Unknown</p></div><button type="button" id="resolveBed01Call">Resolve Bed 01</button></article><article class="bed-monitor-card"><div class="bed-top"><div class="bed-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-6H3m4 0V8h5a3 3 0 0 1 3 3v1m6 0V9h-6"/></svg><h3>Bed 02</h3></div><p id="bed02Status">Loading...</p></div><div class="bed-patient"><span class="bed-label">PATIENT</span><h4 id="bed02Patient">--</h4><p id="bed02Doctor">Doctor: --</p></div><p class="bed-occupancy" id="bed02Occupancy">Bed Status: Unknown</p><div class="bed-metrics"><div class="bed-metric heart"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><p id="bed02HeartRate">Heart Rate: --</p></div><div class="bed-metric oxygen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></svg><p id="bed02SpO2">SpO2: --</p></div><div class="bed-metric temp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v8"/></svg><p id="bed02SurfaceTemp">Surface Temperature: --</p></div></div><div class="bed-call"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><p id="bed02NurseCall">Nurse Call: Unknown</p></div><button type="button" id="resolveBed02Call">Resolve Bed 02</button></article></div></div>
+            <div class="patient-header patient-overview-pro premium-profile">
+                <div class="premium-banner"><div><span class="premium-kicker">PATIENT DIRECTORY</span><h3>Patient Overview</h3><p>Personal information at a glance</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5 17a4 4 0 0 1 8 0m2-6h3m-3 4h3"/></svg></div>
+                <div class="premium-body"><div class="po-picker"><label for="patientSelect">Choose a patient</label><select id="patientSelect"><option value="">Select Patient</option></select><small>Choose a registered patient to view their profile.</small></div><div id="patientInfo" class="po-details" aria-live="polite"><div class="premium-empty"><span class="premium-avatar" aria-hidden="true">+</span><div><strong>No patient selected</strong><p>Select a patient to display their information.</p></div></div></div></div>
+            </div>
+
+            <div class="monitor-heading"><h3>Monitoring &amp; Controls</h3><p>Latest readings and manual bedside controls</p></div><div class="vital-grid">
+
+                <div class="vital-card metric-heart"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></div>
+                    <p>Heart Rate</p>
+                    <h2 id="heartRate">--</h2>
+                    <span>BPM</span>
+                </div>
+
+                <div class="vital-card metric-oxygen"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></svg></div>
+                    <p>Blood Oxygen</p>
+                    <h2 id="spo2">--</h2>
+                    <span>% SpO2</span>
+                </div>
+
+                <div class="vital-card metric-surface"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v8"/></svg></div>
+                    <p>Surface Temperature (Bed 01)</p>
+                    <h2 id="bodyTemp">--</h2>
+                    <span>°C</span>
+                </div>
+
+                <div class="vital-card metric-room"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v8"/></svg></div>
+                    <p>Room Temperature</p>
+                    <h2 id="roomTemp">--</h2>
+                    <span>°C</span>
+                </div>
+
+                <div class="vital-card metric-humidity"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/></svg></div>
+                    <p>Humidity</p>
+                    <h2 id="humidity">--</h2>
+                    <span>%</span>
+                </div>
+
+                <div class="vital-card metric-bed"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-6H3m4 0V8h5a3 3 0 0 1 3 3v1"/></svg></div>
+                    <p>Bed Status · Manual Test</p>
+                    <h2 id="bedStatus">Unknown</h2>
+                    <span>Bed 01</span>
+                
+<div class="bed-test-controls">
+
+    <button id="setOccupiedBtn" type="button">
+        Set Occupied
+    </button>
+
+    <button id="setEmptyBtn" type="button">
+        Set Empty
+    </button>
+
+    <p id="bedTestMessage" role="status"></p>
+
+</div>
+</div>
+                <div class="vital-card metric-bed"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-6H3m4 0V8h5a3 3 0 0 1 3 3v1"/></svg></div>
+                    <p>Bed Status · Manual Test</p>
+                    <h2 id="bedStatus02">Unknown</h2>
+                    <span>Bed 02</span>
+                
+<div class="bed-test-controls">
+
+    <button id="setOccupiedBtn02" type="button">
+        Set Occupied
+    </button>
+
+    <button id="setEmptyBtn02" type="button">
+        Set Empty
+    </button>
+
+    <p id="bedTestMessage02" role="status"></p>
+
+</div>
+</div>
+                <div class="vital-card metric-call"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></div>
+    <p>Nurse Call</p>
+    <h2 id="nurseCall">--</h2>
+    <span>Assistance Status</span>
+
+    <button id="resolveCallBtn" type="button">
+        Resolve Call
+    </button>
+</div>
+
+                <div class="vital-card metric-rfid"><div class="monitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z M8 9h8m-8 4h5"/></svg></div>
+                    <p>RFID Monitoring</p>
+                    <h2 id="rfidStatus">--</h2>
+                    <span>Last Scanned Card</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="patients">
+            <h3>Patient Registration</h3>
+            <form id="patientForm" class="patient-form">
+
+    <div class="form-grid">
+        <h4 class="patient-group-title">Personal Information</h4>
+
+        <div class="form-group">
+            <label for="patientName">Full Name</label>
+            <input type="text" id="patientName"
+                placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="patientAge">Age</label>
+            <input type="number" id="patientAge"
+                min="0" max="120" required>
+        </div>
+
+        <div class="form-group">
+            <label for="patientGender">Gender</label>
+            <select id="patientGender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="patientBlood">Blood Group</label>
+            <select id="patientBlood">
+                <option value="">Unknown</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <h4 class="patient-group-title">Contact Information</h4>
+        <div class="form-group">
+            <label for="patientPhone">Phone Number</label>
+            <input type="tel" id="patientPhone">
+        </div>
+
+        <div class="form-group">
+            <label for="emergencyContact">Emergency Contact</label>
+            <input type="tel" id="emergencyContact">
+        </div>
+
+        <div class="form-group full-width">
+            <label for="patientAddress">Address</label>
+            <textarea id="patientAddress"></textarea>
+        </div>
+
+    </div>
+
+    <button type="submit" class="register-btn">
+        + Register Patient
+    </button>
+
+    <p id="patientMessage" role="status"></p>
+
+</form>
+        </section>
+
+        <section class="panel" id="admissions">
+
+<div class="admission-heading"><div class="admission-icon" aria-hidden="true">+</div><div><h3>Hospital Admissions</h3><p>Patient Admission Management</p></div></div>
+<form id="admissionForm" class="admission-form">
+<div class="admission-grid">
+<h4 class="admission-group">Patient &amp; Bed Assignment</h4>
+<div class="admission-field"><label for="admissionPatient">Select Patient</label><select id="admissionPatient" required>
+            <option value="">Select Patient</option>
+        </select></div>
+<div class="admission-field"><label for="admissionBed">Bed Number</label><select id="admissionBed" required>
+            <option value="">Select Bed</option>
+        </select></div>
+<h4 class="admission-group">Admission Details</h4>
+<div class="admission-field"><label for="doctorName">Doctor Name</label><input type="text" id="doctorName"
+            placeholder="Enter doctor name" required></div>
+<div class="admission-field"><label for="admissionDate">Admission Date & Time</label><input type="datetime-local"
+            id="admissionDate" required></div>
+<div class="admission-field admission-wide"><label for="admissionReason">Admission Reason</label><textarea id="admissionReason"
+            placeholder="Enter admission reason"
+            required></textarea></div>
+</div><button type="submit" id="admitBtn">+ Admit Patient</button></form>
+
+    <h3>Admission Records</h3>
+
+    <div id="admissionRecords">
+        No admission records
+    </div>
+
+</section>
+<section class="panel" id="discharge">
+
+    <h3>Patient Discharge</h3>
+
+    <p>Select an admitted patient to discharge.</p>
+
+    <form id="dischargeForm">
+
+        <div class="form-group">
+            <label>Admitted Patient</label>
+
+            <select id="dischargePatient" required>
+                <option value="">Select Patient</option>
+            </select>
+        </div>
+
+        <button type="submit" id="dischargeBtn">
+            Discharge Patient
+        </button>
+
+    </form>
+
+</section>
+<section class="panel" id="vital-signs">
+
+    <h3>Patient Vital Signs</h3>
+
+    <p>Latest readings and patient history (prototype)</p>
+
+<div class="compact-vital-grid"><article class="compact-vital-card"><header class="vs-head"><h4>Bed 01</h4><p id="compactBed1Status">Loading...</p></header><dl><div class="vs-metric pulse"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg> Heart Rate</dt><dd id="compactBed1HR">--</dd></div><div class="vs-metric oxygen"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></svg> Blood Oxygen (SpO₂)</dt><dd id="compactBed1O2">--</dd></div><div class="vs-metric temp"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 9v8"/></svg> Surface Temperature</dt><dd id="compactBed1Temp">--</dd></div></dl><footer class="vs-time">Last recorded: <small id="compactBed1Time">--</small></footer></article><article class="compact-vital-card"><header class="vs-head"><h4>Bed 02</h4><p id="compactBed2Status">Loading...</p></header><dl><div class="vs-metric pulse"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg> Heart Rate</dt><dd id="compactBed2HR">--</dd></div><div class="vs-metric oxygen"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></svg> Blood Oxygen (SpO₂)</dt><dd id="compactBed2O2">--</dd></div><div class="vs-metric temp"><dt><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 9v8"/></svg> Surface Temperature</dt><dd id="compactBed2Temp">--</dd></div></dl><footer class="vs-time">Last recorded: <small id="compactBed2Time">--</small></footer></article></div><div class="vs-picker"><h4>History &amp; Analysis</h4><label for="vitalBed">Select bed for history and simulation</label><select id="vitalBed"><option value="bed01">Bed 01</option><option value="bed02">Bed 02</option></select></div>
+<details class="compact-details" id="compactHistory"><summary>Vital Signs History</summary><div id="vitalSignsHistory">Loading...</div><div class="compact-pager"><button id="vitalPrev" type="button">Previous</button><span id="vitalPage">Page 1</span><button id="vitalNext" type="button">Next</button></div></details>
+<details class="compact-details" id="compactGraphs"><summary>Vital Signs Graphs</summary><div class="vital-chart-grid">
+
+    <div class="vital-chart-card">
+        <h4>Heart Rate History</h4>
+        <canvas id="heartRateChart"></canvas>
+    </div>
+
+    <div class="vital-chart-card">
+        <h4>Blood Oxygen History</h4>
+        <canvas id="spo2Chart"></canvas>
+    </div>
+
+    <div class="vital-chart-card">
+        <h4>Surface Temperature History</h4>
+        <canvas id="bodyTempChart"></canvas>
+    </div>
+
+</div>
+</details>
+<details class="compact-details"><summary>Simulation / Test Data</summary>    <div class="vital-test-panel">
+
+
+
+        <label for="testHeartRate">Heart Rate (BPM)</label>
+
+        <input type="number"
+               id="testHeartRate"
+               value="78">
+
+        <label for="testSpo2">Blood Oxygen (%)</label>
+
+        <input type="number"
+               id="testSpo2"
+               value="98">
+
+        <label for="testBodyTemp">Surface Temperature (°C)</label>
+
+        <input type="number"
+               id="testBodyTemp"
+               step="0.1"
+               value="36.7">
+
+        <button id="simulateVitalBtn" type="button">
+            Simulate Vital Signs
+        </button>
+
+        <p id="vitalTestMessage"></p>
+
+    </div>
+
+</details>
+</section>
+<section class="panel" id="nurse-history">
+
+    <h3>Patient Assistance</h3>
+
+    <p class="nc-intro">Send a call from either bed and monitor response history.</p>
+<div class="nurse-call-controls">
+
+    <label for="nurseCallBed">Select Bed</label>
+
+    <select id="nurseCallBed">
+        <option value="bed01">Bed 01</option>
+        <option value="bed02">Bed 02</option>
+    </select>
+
+    <div class="nurse-call-buttons">
+
+        <button type="button" id="normalCallBtn">
+            <span aria-hidden="true">♧</span> Normal Call
+        </button>
+
+        <button type="button" id="emergencyCallBtn">
+            <span aria-hidden="true">!</span> Emergency Call
+        </button>
+
+    </div>
+
+    <p id="nurseCallMessage"></p>
+
+</div>
+    <div class="nc-summary" id="ncSummary" aria-live="polite"></div>
+    <h3 class="nc-record-title">Call Records</h3>
+    <div class="nc-filters">
+      <label>Bed <select id="ncBed"><option value="">All Beds</option><option value="bed01">Bed 01</option><option value="bed02">Bed 02</option></select></label>
+      <label>Status <select id="ncStatus"><option value="">All Status</option><option>Pending</option><option>Resolved</option></select></label>
+    </div>
+    <div id="nurseCallHistory">
+        Loading records...
+    </div>
+
+</section>
+        <section class="panel" id="history">
+
+    <div class="ph-heading"><span class="ph-icon" aria-hidden="true">✚</span><div><h3>Patient Monitoring History</h3><p>Admission, vital signs and room monitoring records</p></div></div>
+<div class="ph-picker">
+<label for="historyPatient">Select Patient</label>
+
+<select id="historyPatient">
+    <option value="">Select Patient</option>
+</select>
+</div>
+<div id="selectedPatientHistory"></div>
+<div class="ph-section"><h3>Patient Admission History</h3>
+
+<div id="patientAdmissionHistory">
+    Select a patient to view admission records.
+</div>
+
+</div>
+<!-- Patient Vital Signs History -->
+
+<div class="patient-vital-history ph-section">
+
+    <h3>Patient Vital Signs History</h3>
+
+    <div class="patient-vital-summary">
+
+        <div class="patient-vital-card">
+            <h4>Heart Rate</h4>
+            <h2 id="historyHeartRate">-- BPM</h2>
+        </div>
+
+        <div class="patient-vital-card">
+            <h4>SpO₂</h4>
+            <h2 id="historySpo2">-- %</h2>
+        </div>
+
+        <div class="patient-vital-card">
+            <h4>Surface Temperature</h4>
+            <h2 id="historyBodyTemp">-- °C</h2>
+        </div>
+
+    </div>
+
+    <details class="compact-details" id="patientGraphDetails" hidden><summary>Vital Signs Graphs</summary><div class="monitoring-charts">
+
+        <div class="monitoring-chart-card">
+            <h3>Heart Rate History</h3>
+            <div class="patient-chart-frame"><canvas id="historyHeartRateChart"></canvas></div>
+        </div>
+
+        <div class="monitoring-chart-card">
+            <h3>SpO₂ History</h3>
+            <div class="patient-chart-frame"><canvas id="historySpo2Chart"></canvas></div>
+        </div>
+
+        <div class="monitoring-chart-card">
+            <h3>Surface Temperature History</h3>
+            <div class="patient-chart-frame"><canvas id="historyBodyTempChart"></canvas></div>
+        </div>
+
+    </div>
+
+    </details>
+    <h3>Vital Signs Records</h3>
+
+    <div id="patientVitalHistory">
+        Select a patient to view vital signs records.
+    </div>
+
+</div>
+
+<!-- End Patient Vital Signs History -->
+
+
+    <div class="ph-section"><h3>Room Environment History</h3><p class="ph-muted">Room sensor readings during admission</p><label for="historyBed">Select Bed</label>
+
+    <select id="historyBed">
+        <option value="bed01">Bed 01</option>
+    </select>
+<div class="monitoring-charts">
+
+    <div class="monitoring-chart-card">
+        <h3>Room Temperature History</h3>
+        <canvas id="temperatureChart"></canvas>
+    </div>
+
+    <div class="monitoring-chart-card">
+        <h3>Humidity History</h3>
+        <canvas id="humidityChart"></canvas>
+    </div>
+
+</div>
+    <div id="monitoringHistory">
+        Loading records...
+    </div>
+</div>
+
+</section>
+
+        <section class="panel" id="alerts">
+
+
+    <h3>Emergency Alerts</h3>
+
+    <p>Automatic safety monitoring</p>
+
+    <div id="alertSummary" class="alert-summary">
+        Checking system status...
+    </div>
+
+    <div id="alertList" class="alert-grid">
+        Loading alerts...
+    </div>
+
+</section>
+<!-- Alert History -->
+<section class="panel" id="alert-history">
+    <div class="ah-summary-heading"><div><h3>Alert activity</h3><p>Automatic safety monitoring records</p></div><span class="ah-sync" id="ahSync">Loading records…</span></div>
+    <div class="alert-history-summary">
+        <article class="ah-stat ah-total"><div class="ah-stat-icon" aria-hidden="true">≡</div><div><p>Total alerts</p><h2 id="totalAlerts">—</h2></div></article>
+        <article class="ah-stat ah-active"><div class="ah-stat-icon" aria-hidden="true">!</div><div><p>Active alerts</p><h2 id="activeAlerts">—</h2></div></article>
+        <article class="ah-stat ah-resolved"><div class="ah-stat-icon" aria-hidden="true">✓</div><div><p>Resolved alerts</p><h2 id="resolvedAlerts">—</h2></div></article>
+    </div>
+    <div class="ah-records">
+        <div class="ah-record-heading"><div><h3>Alert records</h3><p>Most recent alerts first</p></div><span id="ahResultCount" class="ah-count"></span></div>
+        <div class="ah-filters">
+            <div class="ah-search"><label for="ahSearch">Search alerts</label><input id="ahSearch" type="search" placeholder="Alert type or message…" autocomplete="off"></div>
+            <div><label for="ahBed">Location</label><select id="ahBed"><option value="">All locations</option><option value="room01">Room 01 (shared)</option><option value="bed01">Bed 01</option><option value="bed02">Bed 02</option></select></div>
+            <div><label for="ahStatus">Status</label><select id="ahStatus"><option value="">All statuses</option><option value="Active">Active</option><option value="Resolved">Resolved</option></select></div>
+        </div>
+        <div id="alertHistoryList">Loading alert history…</div>
+        <div class="ah-footer"><span id="ahPageInfo"></span><div><button type="button" id="ahPrev" disabled>‹ Previous</button><button type="button" id="ahNext" disabled>Next ›</button></div></div>
+    </div>
+</section>
+
+        <section class="panel" id="rfid">
+
+    <h3>RFID Attendance Records</h3>
+
+    <p>Nurse attendance and patient visit history</p>
+<div class="rfid-test-controls">
+
+    <h4>RFID Scan Test</h4>
+
+    <label for="rfidTestBed">Select Bed</label>
+
+    <select id="rfidTestBed">
+        <option value="bed01">Bed 01</option>
+    </select>
+
+    <label for="rfidTestUID">RFID Card UID</label>
+
+    <input
+        type="text"
+        id="rfidTestUID"
+        placeholder="Enter RFID UID"
+        autocomplete="off"
+    >
+
+    <button id="simulateRFIDBtn" type="button">
+        Simulate RFID Scan
+    </button>
+
+    <p id="rfidTestMessage"></p>
+
+</div>
+    <div class="rfid-summary">
+
+        <div class="rfid-summary-card">
+            <p>Total Scans</p>
+            <h2 id="totalRFIDScans">0</h2>
+        </div>
+
+        <div class="rfid-summary-card">
+            <p>Registered Nurses</p>
+            <h2 id="registeredNurses">0</h2>
+        </div>
+
+    </div>
+
+    <label for="rfidBed">Select Bed</label>
+
+    <select id="rfidBed">
+        <option value="all">All Beds</option>
+        <option value="bed01">Bed 01</option>
+    </select>
+
+    <div id="rfidRecords">
+        Loading RFID records...
+    </div>
+
+</section>
+
+        <section class="panel rc-page" id="controls">
+    <header class="rc-header">
+        <div><h2>Room 01 · Device controls</h2><p>Manage lighting and ventilation for the shared room.</p></div>
+        <div class="rc-controller">
+            <label for="controlBed">Room controller</label>
+            <select id="controlBed"><option value="bed01">Bed 01 · Shared room</option></select>
+        </div>
+    </header>
+    <div class="rc-note"><span class="rc-info" aria-hidden="true">i</span><p>Controls show the requested device state in the database. Physical operation requires the connected ESP32.</p></div>
+    <div class="rc-grid">
+        <article class="rc-card rc-light" id="lightDeviceCard" data-state="unknown">
+            <div class="rc-card-head"><div><h3>Room light</h3><p>Lighting</p></div><span class="rc-state" id="lightStatus">Unknown</span></div>
+            <div class="rc-device-visual" aria-hidden="true"><span class="rc-device-disc"><span class="rc-bulb"></span><span class="rc-bulb-base"></span></span></div>
+            <div class="rc-card-foot"><span class="rc-label">Requested power</span>
+                <div class="rc-segment" role="group" aria-label="Room light power">
+                    <button type="button" id="lightOff" aria-pressed="false" disabled>OFF</button>
+                    <button type="button" id="lightOn" aria-pressed="false" disabled>ON</button>
+                </div>
+            </div>
+        </article>
+        <article class="rc-card rc-fan" id="fanDeviceCard" data-state="unknown">
+            <div class="rc-card-head"><div><h3>Room fan</h3><p>Ventilation</p></div><span class="rc-state" id="fanStatus">Unknown</span></div>
+            <div class="rc-device-visual" aria-hidden="true"><span class="rc-device-disc"><span class="rc-fan-blades"><i></i><i></i><i></i><b></b></span></span></div>
+            <div class="rc-card-foot"><span class="rc-label">Requested power</span>
+                <div class="rc-segment" role="group" aria-label="Room fan power">
+                    <button type="button" id="fanOff" aria-pressed="false" disabled>OFF</button>
+                    <button type="button" id="fanOn" aria-pressed="false" disabled>ON</button>
+                </div>
+            </div>
+        </article>
+    </div>
+    <div class="rc-sync" id="rcSync" data-sync="loading">
+        <div class="rc-sync-main"><span class="rc-sync-dot" aria-hidden="true"></span><p id="controlMessage" role="status" aria-live="polite">Checking database…</p></div>
+        <p id="controlUpdatedAt">Last command update: —</p>
+        <button type="button" id="rcRefresh">Refresh</button>
+    </div>
+</section>
+
+        <section id="family-access" class="fa-page route-hidden">
+            <div class="fa-heading"><div><h2>Family access management</h2><p>Link each demo family account to its bed’s current patient.</p></div><button type="button" id="faRefresh" class="fa-refresh" disabled>Refresh</button></div>
+            <div class="fa-notice"><strong>Demonstration accounts only</strong><p>Reassigning an account replaces its previous patient access. Anyone with that account or an existing session may see the new patient. Use test data only.</p></div>
+            <p id="faStatus" class="fa-status" role="status" aria-live="polite">Checking access…</p>
+            <div id="faCards" class="fa-grid"></div>
+        </section>
+
+        <footer>
+            CareMonitor V2 | Group 4 | 2026
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script>
+(() => {
+  const workspace = document.getElementById('workspace');
+  const links = [...document.querySelectorAll('.sidebar nav a[href^="#"]')];
+  const sections = [...workspace.querySelectorAll(':scope > section')];
+  const routes = new Map(links.map(link => [link.hash.slice(1), link]));
+  function renderPage() {
+    let page = location.hash.slice(1);
+    if (page === 'discharge') page = 'admissions';
+    if (!routes.has(page)) page = 'overview';
+    sections.forEach(section => {
+      section.classList.toggle('route-hidden', section.id !== page && !(page === 'admissions' && section.id === 'discharge'));
+    });
+    links.forEach(link => {
+      const active = link.hash === '#' + page;
+      link.classList.toggle('active-page', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    workspace.querySelector('.topbar h1').textContent = routes.get(page).textContent.trim();
+    workspace.scrollTop = 0;
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new CustomEvent("care:route", {detail: page}));
+    requestAnimationFrame(() => {
+      if (window.Chart) Object.values(Chart.instances).forEach(chart => {
+        if (chart.canvas && chart.canvas.getClientRects().length) chart.resize();
+      });
+    });
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    renderPage();
+  }));
+  window.addEventListener('hashchange', renderPage);
+  window.addEventListener('popstate', renderPage);
+  renderPage();
+})();
+</script>
+    <script src="access.js"></script>
+    <script src="staff-entry.js"></script>
+
+</body>
+</html>

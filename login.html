@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMonitor | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+
+        <div class="logo">✚</div>
+
+        <h1>CareMonitor</h1>
+        <p class="subtitle">Smart Patient Monitoring System</p>
+
+        <h2>Welcome Back</h2>
+        <p class="description">
+            Sign in to your healthcare workspace
+        </p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                placeholder="Enter your password" required>
+
+            <button type="submit" id="loginBtn">
+                Sign In
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+        <div class="footer">
+            Authorized Accounts Only<br>
+            Group 4 | CareMonitor 2026
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase.js"></script>
+
+    <script>
+        const form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginBtn");
+
+            button.disabled = true;
+            button.textContent = "Signing in...";
+            message.textContent = "";
+
+            try {
+                const { error } = await db.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                message.style.color = "green";
+                message.textContent = "Login successful!";
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Sign In";
+            }
+        });
+    </script>
+
+</body>
+</html>
